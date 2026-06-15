@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Developer Neon Portfolio</title>
+    <style>
+        body { background: #000; color: #fff; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; overflow: hidden; }
+        
+        .header { margin-bottom: 50px; text-align: center; }
+        .header h1 { font-size: 1.5rem; letter-spacing: 5px; color: #00f2ff; text-shadow: 0 0 10px #00f2ff; text-transform: uppercase; }
+
+        .container { display: flex; gap: 30px; animation: zoomIn 5s infinite alternate; }
+        @keyframes zoomIn { from { transform: scale(1); } to { transform: scale(1.05); } }
+
+        .icon-box { cursor: pointer; display: flex; flex-direction: column; align-items: center; transition: 0.3s; }
+        .icon-box:hover { transform: translateY(-10px); }
+
+        .circle { width: 80px; height: 80px; border-radius: 50%; border: 2px solid; display: flex; align-items: center; justify-content: center; font-size: 30px; margin-bottom: 10px; }
+        
+        /* Ranglar */
+        .c1 { color: #00f2ff; border-color: #00f2ff; box-shadow: 0 0 15px #00f2ff; }
+        .c2 { color: #00ffaa; border-color: #00ffaa; box-shadow: 0 0 15px #00ffaa; }
+        .c3 { color: #0044ff; border-color: #0044ff; box-shadow: 0 0 15px #0044ff; }
+        .c4 { color: #ffcc00; border-color: #ffcc00; box-shadow: 0 0 15px #ffcc00; }
+        .c5 { color: #cc00ff; border-color: #cc00ff; box-shadow: 0 0 15px #cc00ff; }
+
+        .label { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* Ma'lumot oynasi */
+        #info-panel {
+            margin-top: 50px; width: 400px; padding: 20px; border: 1px solid #333;
+            background: rgba(20, 20, 20, 0.8); backdrop-filter: blur(10px);
+            border-radius: 10px; display: none; text-align: center;
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>System Status: Online</h1>
+    </div>
+
+    <div class="container">
+        <div class="icon-box" onclick="showInfo('About Me', 'Men hozirda yosh dasturchiman. 6 oydan beri murakkab tizimlar ustida ishlayman. Maqsadim: Sifatli kod va tezkor natija.')">
+            <div class="circle c1">👤</div>
+            <div class="label">About Me</div>
+        </div>
+        <div class="icon-box" onclick="showInfo('Orders', 'Veb-saytlar, Botlar va API xizmatlari. To\'lov: Kelishuv asosida. Muddat: Tezkor!')">
+            <div class="circle c2">🛒</div>
+            <div class="label">Orders</div>
+        </div>
+        <div class="icon-box" onclick="showInfo('Portfolio', '5+ tugatilgan loyihalar. E-commerce va CRM tizimlar mutaxassisi. GitHub: /dev-uzb')">
+            <div class="circle c3">&lt;/&gt;</div>
+            <div class="label">Portfolio</div>
+        </div>
+        <div class="icon-box" onclick="showInfo('Reviews', 'Mijozlar reytingi: 5.0/5.0. Hamma xursand!')">
+            <div class="circle c4">⭐</div>
+            <div class="label">Reviews</div>
+        </div>
+        <div class="icon-box" onclick="showInfo('Contact', 'Telegram: t.me/the_sho_murodov_04. 24/7 aloqadaman.')">
+            <div class="circle c5">📞</div>
+            <div class="label">Contact</div>
+        </div>
+    </div>
+
+    <div id="info-panel">
+        <h2 id="title" style="color: #00f2ff;"></h2>
+        <p id="text"></p>
+    </div>
+
+    <script>
+        function showInfo(title, text) {
+            const panel = document.getElementById('info-panel');
+            document.getElementById('title').innerText = title;
+            document.getElementById('text').innerText = text;
+            panel.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
